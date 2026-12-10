@@ -7,7 +7,7 @@ import org.example.etablissementservice.entities.Ecole;
 import java.util.List;
 import java.util.UUID;
 
-public interface EcoleServiceInt {
+public interface IEcoleService {
     EcoleResponseDTO save(EcoleRequestDTO request);
     EcoleResponseDTO findSchoolById(UUID idEcole);
     List<EcoleResponseDTO> listAllSchools();

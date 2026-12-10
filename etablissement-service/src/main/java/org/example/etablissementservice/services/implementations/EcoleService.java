@@ -8,7 +8,7 @@ import org.example.etablissementservice.eceptions.SchoolNotFoundException;
 import org.example.etablissementservice.entities.Ecole;
 import org.example.etablissementservice.mappers.EcoleMapper;
 import org.example.etablissementservice.repositories.EcoleRepository;
-import org.example.etablissementservice.services.interfaces.EcoleServiceInt;
+import org.example.etablissementservice.services.interfaces.IEcoleService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,7 +18,7 @@ import java.util.UUID;
 @Service
 @Transactional
 @RequiredArgsConstructor
-public class EcoleService implements EcoleServiceInt {
+public class EcoleService implements IEcoleService {
     private final EcoleRepository ecoleRepository;
     private final EcoleMapper ecoleMapper;
 

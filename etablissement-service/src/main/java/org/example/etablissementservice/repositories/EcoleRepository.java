@@ -9,4 +9,5 @@ import java.util.UUID;
 @Repository
 public interface EcoleRepository extends JpaRepository<Ecole, UUID> {
     boolean existsByCodeSchool(String codeSchool);
+    Ecole findByIdEcole(UUID idEcole);
 }

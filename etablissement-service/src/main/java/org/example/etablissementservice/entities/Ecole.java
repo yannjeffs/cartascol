@@ -21,7 +21,7 @@ public class Ecole {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID idEcole;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String schoolName;
 
     @Column(nullable = false, length = 50, unique = true)
