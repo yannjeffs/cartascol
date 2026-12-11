@@ -46,4 +46,14 @@ public class GlobalExceptionHandler {
     ProblemDetail duplicatedClasse(DuplicatedClasseException ex) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
     }
+
+    @ExceptionHandler(EleveNotFoundException.class)
+    ProblemDetail eleveNotFound(EleveNotFoundException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+    }
+
+    @ExceptionHandler(DuplicatedMatriculeException.class)
+    ProblemDetail duplicatedMatricule(DuplicatedMatriculeException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+    }
 }

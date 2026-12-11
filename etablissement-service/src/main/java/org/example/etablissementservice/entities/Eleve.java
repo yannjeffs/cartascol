@@ -14,19 +14,20 @@ import java.util.UUID;
 
 @Data
 @Entity
+@Builder
 @Table(name = "eleve",
         uniqueConstraints = @UniqueConstraint(
                 name = "uk_eleve_ecole_matricule",
-                columnNames = {"ecole_id", "matricule"}))
+                columnNames = {"idEcole", "matricule"}))
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class Eleve {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID idEleve;
 
-    @Column(nullable = false, length = 50)
+    @Column(nullable = false, length = 50, unique = true)
+    /** Matricule unique au sein d'une école (encodé dans le QR Code de la carte) */
     private String matricule;
 
     @Column(nullable = false)
@@ -41,7 +42,7 @@ public class Eleve {
     @Column(name = "lieu_naissance", nullable = false)
     private String lieuNaissance;
 
-    @Column(name = "sexe")
+    @Column(name = "sexe", length = 10)
     @Enumerated(EnumType.STRING)
     private Sexe sexe;
 
@@ -49,6 +50,7 @@ public class Eleve {
     @JoinColumn(name = "id_classe", nullable = false)
     private Classe classe;
 
+    /** Déduite de la classe, conservée pour garantir l'unicité du matricule par école */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_ecole", nullable = false)
     private Ecole ecole;

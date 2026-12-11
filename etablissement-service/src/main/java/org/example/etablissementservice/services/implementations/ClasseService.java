@@ -68,7 +68,7 @@ public class ClasseService implements IClasseService {
     @Override
     public void deleteClasse(UUID idClasse) {
         if (classeRepository.existsById(idClasse))
-            throw new ClasseNotFoundException("Classe not found");
+            throw new ClasseNotFoundException(idClasse);
 
         classeRepository.deleteById(idClasse);
     }

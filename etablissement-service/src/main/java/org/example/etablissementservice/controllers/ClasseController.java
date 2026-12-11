@@ -1,5 +1,6 @@
 package org.example.etablissementservice.controllers;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.etablissementservice.dto.ClasseRequestDTO;
@@ -16,6 +17,7 @@ import java.util.UUID;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/classes")
+@Tag(name = "Classes", description = "Endpoints for managing classes")
 public class ClasseController {
     private final IClasseService classeService;
 
