@@ -1,5 +1,10 @@
 package org.example.etablissementservice.controllers;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +27,12 @@ import java.util.UUID;
 public class EleveController {
     private final IEleveService eleveService;
 
+    @Operation(summary = "Création d'un élève", description = "Créer un élève")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Élève créé avec succès",
+                    content = @Content(schema = @Schema(implementation = EleveResponseDTO.class))),
+            @ApiResponse(responseCode = "400", description = "Données invalides")
+    })
     @PostMapping
     public ResponseEntity<EleveResponseDTO> create(@Valid @RequestBody EleveRequestDTO request) {
         try {
@@ -34,12 +45,23 @@ public class EleveController {
         }
     }
 
+    @Operation(summary = "Liste des élèves", description = "Lister tous les élèves, éventuellement filtrés par école ou classe")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Liste des élèves",
+                    content = @Content(schema = @Schema(implementation = EleveResponseDTO.class)))
+    })
     @GetMapping
     public ResponseEntity<List<EleveResponseDTO>> list(@RequestParam(required = false) UUID idEcole,
                                                        @RequestParam(required = false) UUID idClasse) {
         return ResponseEntity.ok(eleveService.listAll(idEcole, idClasse));
     }
 
+    @Operation(summary = "Trouver un élève", description = "Chercher un élève par son identifiant")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Élève trouvé",
+                    content = @Content(schema = @Schema(implementation = EleveResponseDTO.class))),
+            @ApiResponse(responseCode = "404", description = "Élève introuvable")
+    })
     @GetMapping("/{idEleve}")
     public ResponseEntity<EleveResponseDTO> find(@PathVariable UUID idEleve) {
         try {
@@ -50,6 +72,12 @@ public class EleveController {
         }
     }
 
+    @Operation(summary = "Modification d'un élève", description = "Mettre à jour les informations d'un élève")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Élève mis à jour",
+                    content = @Content(schema = @Schema(implementation = EleveResponseDTO.class))),
+            @ApiResponse(responseCode = "404", description = "Élève introuvable")
+    })
     @PutMapping("/{idEleve}")
     public ResponseEntity<EleveResponseDTO> update(@PathVariable UUID idEleve, @Valid @RequestBody EleveRequestDTO request) {
         try {
@@ -60,6 +88,11 @@ public class EleveController {
         }
     }
 
+    @Operation(summary = "Supprimer un élève", description = "Supprimer un élève par son identifiant")
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Élève supprimé"),
+            @ApiResponse(responseCode = "404", description = "Élève introuvable")
+    })
     @DeleteMapping("/{idEleve}")
     public ResponseEntity<Void> delete(@PathVariable UUID idEleve) {
         try {

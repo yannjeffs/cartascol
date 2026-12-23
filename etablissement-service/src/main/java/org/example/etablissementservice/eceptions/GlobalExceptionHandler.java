@@ -56,4 +56,9 @@ public class GlobalExceptionHandler {
     ProblemDetail duplicatedMatricule(DuplicatedMatriculeException ex) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
     }
+
+    @ExceptionHandler(FileImportException.class)
+    ProblemDetail invalidImport(FileImportException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+    }
 }
